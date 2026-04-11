@@ -91,3 +91,43 @@ exports.updatePassword = async (req, res) => {
     res.status(400).json({ status: 'fail', message: error.message });
   }
 };
+
+exports.updateProfile = async (req, res) => {
+  try {
+    const { name, email, address } = req.body;
+    const user = await User.findByPk(req.user.id);
+    
+    if (name) user.name = name;
+    if (email) user.email = email;
+    if (address) user.address = address;
+    
+    await user.save();
+
+    res.status(200).json({
+      status: 'success',
+      data: {
+        user: {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          address: user.address,
+          role: user.role,
+        },
+      },
+    });
+  } catch (error) {
+    res.status(400).json({ status: 'fail', message: error.message });
+  }
+};
+
+exports.getMe = async (req, res) => {
+  try {
+    const user = await User.findByPk(req.user.id);
+    res.status(200).json({
+      status: 'success',
+      data: { user },
+    });
+  } catch (error) {
+    res.status(400).json({ status: 'fail', message: error.message });
+  }
+};

@@ -15,19 +15,39 @@ const Navbar = () => {
         </h2>
       </div>
       
-      <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
         {user && (
           <>
-            <Link to="/profile" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <UserIcon size={18} color="#94a3b8" />
-              <span style={{ fontSize: '0.9rem', color: '#f8fafc' }}>{user.name}</span>
-              <span style={{ fontSize: '0.75rem', background: 'var(--glass)', padding: '2px 8px', borderRadius: '4px', color: '#94a3b8' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '2px' }}>
+              <span style={{ fontSize: '0.9rem', color: '#f8fafc', fontWeight: '600' }}>{user.name}</span>
+              <span style={{ fontSize: '0.7rem', background: 'var(--glass)', padding: '2px 6px', borderRadius: '4px', color: 'var(--text-muted)' }}>
                 {user.role}
               </span>
+            </div>
+            
+            <Link 
+              to="/profile" 
+              style={{ 
+                textDecoration: 'none', 
+                background: 'var(--glass)', 
+                padding: '10px', 
+                borderRadius: '50%', 
+                display: 'flex', 
+                alignItems: 'center', 
+                justifyContent: 'center',
+                border: '1px solid var(--glass-border)',
+                transition: 'all 0.3s'
+              }}
+              className="profile-btn"
+            >
+              <UserIcon size={20} color="#6366f1" />
             </Link>
+
+            <div style={{ width: '1px', height: '24px', background: 'var(--glass-border)', margin: '0 0.5rem' }}></div>
+
             <button 
               onClick={logout}
-              style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'transparent', color: '#ef4444', fontSize: '0.9rem' }}
+              style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'transparent', color: '#ef4444', fontSize: '0.9rem', padding: '8px', fontWeight: '600' }}
             >
               <LogOut size={18} />
               Logout
