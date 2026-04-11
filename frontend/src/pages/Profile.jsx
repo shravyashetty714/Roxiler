@@ -121,8 +121,8 @@ const Profile = () => {
           style={{ padding: '2rem' }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
-            <div style={{ padding: '0.75rem', background: 'rgba(99, 102, 241, 0.1)', borderRadius: '12px' }}>
-              <UserIcon color="#6366f1" size={24} />
+            <div style={{ padding: '0.75rem', background: 'var(--glass)', borderRadius: '12px' }}>
+              <UserIcon color="var(--accent)" size={24} />
             </div>
             <h2 style={{ fontSize: '1.25rem' }}>Profile Details</h2>
           </div>

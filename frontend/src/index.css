@@ -1,14 +1,15 @@
 :root {
-  --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
-  --bg-dark: #0f172a;
-  --bg-card: #1e293b;
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --accent: #10b981;
+  --primary-gradient: linear-gradient(135deg, #eeff00 0%, #fffee2 100%);
+  --bg-dark: #3D454D;
+  --bg-card: #48515a; /* Slightly lighter slate for contrast */
+  --text-main: #f4f6f7;
+  --text-muted: #fffee2;
+  --accent: #eeff00;
   --error: #ef4444;
   --warning: #f59e0b;
-  --glass: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass: rgba(244, 246, 247, 0.05);
+  --glass-border: rgba(238, 255, 0, 0.15); /* Neon yellow tint for borders */
+  --glow: 0 0 25px rgba(238, 255, 0, 0.2);
 }
 
 * {
@@ -20,46 +21,64 @@
 
 body {
   background-color: var(--bg-dark);
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(108, 122, 137, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(163, 198, 196, 0.05) 0%, transparent 40%);
   color: var(--text-main);
   min-height: 100vh;
   overflow-x: hidden;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-weight: 700;
   letter-spacing: -0.025em;
+  color: #E0E7E9;
 }
 
 button {
   cursor: pointer;
   border: none;
   outline: none;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .glass-card {
   background: var(--bg-card);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px);
   border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.glass-card:hover {
+  box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.5);
 }
 
 .input-field {
   width: 100%;
-  padding: 12px 16px;
-  background: var(--glass);
+  padding: 14px 18px;
+  background: rgba(0, 0, 0, 0.2);
   border: 1px solid var(--glass-border);
-  border-radius: 8px;
+  border-radius: 12px;
   color: white;
   font-size: 1rem;
-  transition: border-color 0.3s;
-  appearance: none; /* Reset for custom styling if needed */
+  transition: all 0.3s ease;
+  appearance: none;
+}
+
+.input-field:focus {
+  border-color: var(--accent);
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 0 4px rgba(163, 198, 196, 0.1);
+  outline: none;
 }
 
 /* Ensure dropdown options are visible and dark-themed */
 select.input-field {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23A3C6C4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 16px;
@@ -72,33 +91,38 @@ select.input-field option {
   padding: 10px;
 }
 
-.input-field:focus {
-  border-color: #6366f1;
-  outline: none;
-}
-
 .btn-primary {
   background: var(--primary-gradient);
-  color: white;
+  color: #3D454D; /* Dark slate text for high contrast on neon yellow */
   padding: 12px 24px;
-  border-radius: 8px;
-  font-weight: 600;
+  border-radius: 12px;
+  font-weight: 800;
+  box-shadow: var(--glow);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(163, 198, 196, 0.3);
+  filter: brightness(1.1);
 }
 
 /* Animations */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .profile-btn:hover {
-  transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.1) !important;
-  border-color: #6366f1 !important;
-  box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+  transform: translateY(-2px) rotate(5deg);
+  background: rgba(224, 231, 233, 0.1) !important;
+  border-color: var(--accent) !important;
+  box-shadow: var(--glow);
 }

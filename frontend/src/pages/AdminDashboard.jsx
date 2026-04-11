@@ -104,8 +104,8 @@ const AdminDashboard = () => {
       {/* Stats Cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem', marginBottom: '3rem' }}>
         <div className="glass-card" style={{ padding: '1.5rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <div style={{ padding: '1rem', background: 'rgba(99, 102, 241, 0.1)', borderRadius: '12px' }}>
-            <Users color="#6366f1" />
+          <div style={{ padding: '1rem', background: 'var(--glass)', borderRadius: '12px' }}>
+            <Users color="var(--accent)" />
           </div>
           <div>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Total Users</p>

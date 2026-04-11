@@ -9,7 +9,7 @@ const Navbar = () => {
   return (
     <nav style={{ padding: '1rem 2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--bg-card)', borderBottom: '1px solid var(--glass-border)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-        <Store size={24} color="#6366f1" />
+        <Store size={24} color="var(--accent)" />
         <h2 style={{ fontSize: '1.25rem', background: 'var(--primary-gradient)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
           RateIt
         </h2>
@@ -40,7 +40,7 @@ const Navbar = () => {
               }}
               className="profile-btn"
             >
-              <UserIcon size={20} color="#6366f1" />
+              <UserIcon size={20} color="var(--accent)" />
             </Link>
 
             <div style={{ width: '1px', height: '24px', background: 'var(--glass-border)', margin: '0 0.5rem' }}></div>
