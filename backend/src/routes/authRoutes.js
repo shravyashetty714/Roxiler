@@ -8,5 +8,7 @@ const router = express.Router();
 router.post('/signup', validateUser, authController.signup);
 router.post('/login', authController.login);
 router.patch('/update-password', protect, validateUser, authController.updatePassword);
+router.patch('/update-profile', protect, validateUser, authController.updateProfile);
+router.get('/me', protect, authController.getMe);
 
 module.exports = router;

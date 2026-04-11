@@ -50,8 +50,23 @@ export const AuthProvider = ({ children }) => {
     await axios.patch(`${API_URL}/update-password`, { password });
   };
 
+  const updateProfile = async (profileData) => {
+    const response = await axios.patch(`${API_URL}/update-profile`, profileData);
+    const { data } = response.data;
+    localStorage.setItem('user', JSON.stringify(data.user));
+    setUser(data.user);
+    return data.user;
+  };
+
+  const getMe = async () => {
+    const response = await axios.get(`${API_URL}/me`);
+    const { data } = response.data;
+    setUser(data.user);
+    return data.user;
+  };
+
   return (
-    <AuthContext.Provider value={{ user, login, signup, logout, updatePassword, loading }}>
+    <AuthContext.Provider value={{ user, login, signup, logout, updatePassword, updateProfile, getMe, loading }}>
       {children}
     </AuthContext.Provider>
   );
